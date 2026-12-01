@@ -1,0 +1,92 @@
+<comment>
+problem   = Keplerian disk + spherical blast (spherical coordinates)
+configure = --prob=shock_disk-byZJB --coord=spherical_polar
+
+<job>
+problem_id  = shock_disk
+
+<output1>
+file_type   = hdf5       # data dump
+variable    = cons
+dt          = 0.01        # output interval
+
+<output2>
+file_type   = hdf5   
+variable    = prim     
+dt          = 0.01
+
+<output3>
+file_type   = hst        # history
+dt          = 0.001
+
+<output4>
+file_type   = rst
+dt          = 0.3
+
+<time>
+cfl_number  = 0.3
+nlim        = -1
+tlim        = 0.2
+integrator  = vl2
+xorder      = 2
+ncycle_out  = 1
+
+<mesh>
+nx1         = 128
+x1min       = 0.05
+x1max       = 0.5
+ix1_bc      = user       # disk-style ghost refill
+ox1_bc      = user
+x1rat       = 1.02
+
+nx2         = 64
+x2min       = 0.1        # theta near midplane
+x2max       = 3.0
+ix2_bc      = user
+ox2_bc      = user
+
+nx3         = 1
+x3min       = 0.0
+x3max       = 6.2831853071795862
+ix3_bc      = periodic
+ox3_bc      = periodic
+
+refinement  = none
+
+<hydro>
+gamma           = 1.66666667
+dfloor          = 1.e-9
+pfloor          = 1.e-12
+
+<orbital_advection>
+OAorder     = 0
+Omega0      = 0.0
+
+<problem>
+# Disk parameters (from disk.cpp)
+GM          = 1.0
+r0          = 0.1
+rho0        = 1.0
+p0_over_r0  = 0.01
+pslope      = -0.5
+dslope      = -2.25
+
+# Blast parameters (from shock_disk-byZJB.cpp)
+blast_radius = 0.07       # match inner x1 boundary
+ramp         = 0.007      # smooth transition thickness
+prat         = 100.0     # pressure boost inside blast
+drat         = 3.0       # density boost inside blast
+
+# Blast center (Cartesian coordinates)
+x1_0        = 0.0
+x2_0        = 0.0
+x3_0        = 0.0
+
+# Magnetic field (uniform Cartesian vector)
+b0           = 0.1
+theta_B      = 45.0      # polar angle from +z (deg)
+phi_B        = 0.0       # azimuth (deg)
+
+compute_error = false         # check whether blast is spherical at end
+
+#cd /mnt/d/Athena++/athena-24.0/simu/shock_disk/test_data/
